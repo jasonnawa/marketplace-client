@@ -13,7 +13,7 @@ export const useAddToCart = () => {
         onSuccess: (response) => {
             if (response.success) {
                 setCart(response.data.cart);
-                toast.success(response.message || "Item added to cart");
+                toast.success("Product added to cart");
             } else {
                 console.error(response.message);
                 toast.error(response.message || "Failed to add item to cart");
@@ -34,7 +34,7 @@ export const useDecrementInCart = () => {
         onSuccess: (response) => {
             if (response.success) {
                 setCart(response.data.cart);
-                toast.success(response.message || "Item removed from cart");
+                toast.success("Product removed from cart");
             } else {
                 console.error(response.message);
                 toast.error(response.message || "Failed to remove item to cart");
@@ -55,7 +55,7 @@ export const getUserCart = () => {
         onSuccess: (response) => {
             if (response.success) {
                 setCart(response.data.cart);
-                toast.success(response.message || "Cart fetched successfully");
+                //toast.success(response.message || "Cart fetched successfully");
             } else {
                 console.error(response.message);
                 toast.error(response.message || "Failed to fetch cart");
@@ -76,7 +76,7 @@ export const useCloneCart = () => {
         onSuccess: (response) => {
             if (response.success) {
                 setCart(response.data.cart);
-                toast.success(response.message || "Cart cloned successfully");
+                //toast.success(response.message || "Cart cloned successfully");
             } else {
                 console.error(response.message);
                 toast.error(response.message || "Failed to clone cart");

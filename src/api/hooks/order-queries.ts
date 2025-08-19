@@ -15,7 +15,7 @@ export const useFetchOrders = () => {
         onSuccess: (response) => {
             if (response.success) {
                 setOrders(response.data.orders);
-                toast.success(response.message || "Orders fetched successfully");
+                //toast.success(response.message || "Orders fetched successfully");
             } else {
                 console.error(response.message);
                 toast.error(response.message || "Failed to fetch orders");

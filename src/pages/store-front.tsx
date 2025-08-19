@@ -61,7 +61,6 @@ export default function Storefront() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Main Content */}
-      {/* Main Content */}
       <main className="flex flex-col md:flex-row flex-1">
         {/* Sidebar Filters */}
         <aside
@@ -132,6 +131,7 @@ export default function Storefront() {
                     <h3 className="font-bold">{product.name}</h3>
                     <p className="text-sm text-gray-500">{product.description}</p>
                     <h3 className="font-bold">${product.price}</h3>
+                    <p className="text-sm text-gray-500">In Stock: {product.stock}</p>
                   </CardContent>
 
                   <CardFooter className="flex justify-between items-center">

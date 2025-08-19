@@ -15,7 +15,7 @@ export default function BackNav({ to, children }: BackNavProps) {
         onClick={() => navigate(to)}
         className="flex items-center text-gray-700 hover:text-gray-900"
       >
-        <ArrowLeft className="w-5 h-5" />
+        <ArrowLeft className="w-5 h-5" /> Back
       </button>
 
       {/* Centered content if needed */}

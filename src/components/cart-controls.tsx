@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/api/stores/auth-store";
 import { useCartStore } from "@/api/stores/cart-store";
 import { useAddToCart, useDecrementInCart } from "@/api/hooks/cart-queries";
+import { toast } from "sonner";
+import { useProductStore } from "@/api/stores/product-store";
 
 type CartControlsProps = {
     productId: number;
@@ -15,6 +17,8 @@ export const CartControls = ({
     const { user, isAuthenticated } = useAuthStore();
     const isLoggedIn = isAuthenticated && user;
 
+    // products
+    const product = useProductStore((s) => s.products.find(p => p.id === productId));
 
     // guest cart store
     const guestCartItems = useCartStore((s) => s.guestCartItems);
@@ -42,6 +46,14 @@ export const CartControls = ({
         if (isLoggedIn) {
             handleAddToUserCart({ productId, quantity: 1 });
         } else {
+            // check if new quantity exceeds stock
+            const productStock = product?.stock || 0;
+            const currentQuantity = cartItem ? cartItem.quantity : 0;
+
+            if (currentQuantity + 1 > productStock) {
+                toast.error("No more available stock.");
+                return;
+            }
             addToGuestCart({ productId, quantity: 1 });
         }
     };
