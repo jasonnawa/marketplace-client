@@ -5,6 +5,8 @@ import { useAuthStore } from "@/api/stores/auth-store";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useCheckout } from "@/api/hooks/order-queries";
+import LoadingState from "@/components/loading-state";
+import BackNav from "@/components/back-nav";
 
 export default function Checkout() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -26,14 +28,14 @@ export default function Checkout() {
 
   // Empty cart state
   if (isPending) {
-    return <div className="p-6">Loading...</div>;
+    return <LoadingState  size={64} text="Loading checkout..." />;
   }
 
   if (cartItems.length === 0 || !cart) {
     return (
       <div className="p-6">
         <h1 className="text-2xl font-bold mb-4">Your Cart is Empty</h1>
-        <p className="text-gray-600">Add items to your cart to proceed.</p>
+        <p className="text-gray-600 text-center">Add items to your cart to proceed.</p>
         <Link to="/products">
           <Button variant='default' className="mt-4" >
             Go to Products
@@ -45,12 +47,13 @@ export default function Checkout() {
 
 
   return (
-    <div className="p-6 flex flex-col min-h-screen">
-      <h1 className="text-2xl font-bold mb-6">Cart</h1>
+    <div className="p-2 flex flex-col min-h-screen">
+      <BackNav to="/cart" />
+      <h1 className="text-2xl font-bold mb-6"> Checkout</h1>
 
       <div className="flex flex-col md:flex-row gap-6 flex-1">
         {/* LEFT - Cart Items */}
-        <div className="flex-1 space-y-4">
+        <div className="w-full space-y-4">
           {cart?.items.map((item) => {
             const product = item.product
             return (

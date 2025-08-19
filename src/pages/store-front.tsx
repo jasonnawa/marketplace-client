@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
@@ -10,6 +10,8 @@ import debounce from 'lodash.debounce';
 import ProductFilters from "@/components/product-filter"
 import { useNavigate } from "react-router-dom";
 import { CartControls } from "@/components/cart-controls"
+import { Filter } from "lucide-react"
+import LoadingState from "@/components/loading-state"
 
 
 export default function Storefront() {
@@ -21,7 +23,7 @@ export default function Storefront() {
   const paginationQuery: ProductQueryParams = useProductStore((state) => state.paginationQuery);
   const pagination = useProductStore((state) => state.pagination);
   const setPaginationQuery = useProductStore((state) => state.setPaginationQuery);
-
+  const [showFilters, setShowFilters] = useState(false);
 
   const { mutate: fetchProducts, isPending } = useGetProducts();
 
@@ -59,44 +61,55 @@ export default function Storefront() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Main Content */}
-      <main className="flex flex-1">
+      {/* Main Content */}
+      <main className="flex flex-col md:flex-row flex-1">
         {/* Sidebar Filters */}
-        <aside className="w-1/4 border-r p-4">
-          <h2 className="text-lg font-semibold mb-4">Filters</h2>
-          {/* Add filter controls here */}
+        <aside
+          className={`
+            w-full md:w-1/4 
+            border-b md:border-r md:border-b-0 
+            p-4 
+            ${showFilters ? "block" : "hidden md:block"}
+          `}
+        >
+          <h2 className="text-lg font-semibold mb-4 flex items-center justify-between">
+            Filters
+            {/* Close button on mobile */}
+            <button
+              className="md:hidden text-gray-600"
+              onClick={() => setShowFilters(false)}
+            >
+              ✕
+            </button>
+          </h2>
           <ProductFilters />
         </aside>
 
         {/* Right Side - Search + Products */}
         <section className="flex-1 p-6">
-          {/* Search */}
-          <div className="mb-6">
+          {/* Toggle button visible only on mobile */}
+          <div className="flex items-center justify-between mb-6">
+            {/* Search input */}
             <Input
               placeholder="Search products..."
               className="w-full max-w-md"
               onChange={handleSearchChange}
             />
+
+            {/* Filter toggle (only mobile) */}
+            <button
+              className="md:hidden flex items-center gap-2 ml-4 px-3 py-2 border rounded-lg shadow-sm"
+              onClick={() => setShowFilters(true)}
+            >
+              <Filter size={16} />
+              Filters
+            </button>
           </div>
+
 
           {/* Products Grid */}
           {isPending ? (
-            <div className="flex flex-col items-center justify-center min-h-[60vh] text-gray-500">
-              <svg
-                className="w-16 h-16 mb-4 animate-spin"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 4v5h.582m15.838 0H20v5h-.582M4 14v5h.582M19.418 14H20v5h-.582"
-                />
-              </svg>
-              <p className="text-lg font-semibold">Loading products...</p>
-            </div>
+              <LoadingState size={64} text="Loading products..." />
           ) : products && products.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {products.map((product) => (

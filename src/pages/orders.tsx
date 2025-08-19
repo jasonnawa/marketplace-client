@@ -5,6 +5,8 @@ import type { OrderDto } from "@/api/orders";
 import { useFetchOrders } from "@/api/hooks/order-queries";
 import { useOrderStore } from "@/api/stores/order-store";
 import BackNav from "@/components/back-nav";
+import { ListOrderedIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 
 
 export default function OrdersPage() {
@@ -19,15 +21,23 @@ export default function OrdersPage() {
 
     if (orders.length === 0 || !orders) {
         return (
-            <div className="p-6">
-                <h1 className="text-2xl font-bold mb-6">My Orders</h1>
-                <p className="text-gray-500">You have no orders yet.</p>
+            <div className="flex flex-col items-center justify-center py-20">
+                <ListOrderedIcon className="w-16 h-16 text-gray-400 mb-4" />
+                <h1 className="text-2xl font-bold mb-2">Your Orders are Empty</h1>
+                <p className="text-gray-600 mb-6 text-center">
+                    Looks like you don't have any orders yet.
+                </p>
+                <Link to="/">
+                    <Button >
+                        Browse Products
+                    </Button>
+                </Link>
             </div>
         );
     }
 
     return (
-        <div className="p-6">
+        <div className="p-2">
             <BackNav to="/cart" />
             <h1 className="text-2xl font-bold mb-6">My Orders</h1>
 

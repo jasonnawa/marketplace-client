@@ -10,7 +10,7 @@ export default function BackNav({ to, children }: BackNavProps) {
   const navigate = useNavigate();
 
   return (
-    <div className="w-full py-3 px-4 flex items-center ">
+    <div className="w-full py-3 px-1 flex items-center ">
       <button
         onClick={() => navigate(to)}
         className="flex items-center text-gray-700 hover:text-gray-900"

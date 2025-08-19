@@ -5,10 +5,12 @@ import { useAddToCart, useDecrementInCart } from "@/api/hooks/cart-queries";
 
 type CartControlsProps = {
     productId: number;
+    showCount?: boolean; 
 };
 
 export const CartControls = ({
-    productId
+    productId,
+    showCount = true
 }: CartControlsProps) => {
     const { user, isAuthenticated } = useAuthStore();
     const isLoggedIn = isAuthenticated && user;
@@ -62,7 +64,7 @@ export const CartControls = ({
                 <Button variant="outline" size="sm" onClick={handleIncrement}>
                     +
                 </Button>
-                <span className="px-2">({cartItem.quantity}) in cart</span>
+                {showCount && <span className="px-2">({cartItem.quantity}) in cart</span>}
             </div>
         );
     }

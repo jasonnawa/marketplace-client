@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import BackNav from "@/components/back-nav";
+import LoadingState from "@/components/loading-state";
 
 export default function Cart() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -38,7 +39,7 @@ export default function Cart() {
 
   // Empty cart state
   if (isPending) {
-    return <div className="p-6">Loading...</div>;
+    return <LoadingState size={64} text="Loading cart..." />;
   }
 
   if (itemsToRender.length === 0) {
@@ -46,7 +47,7 @@ export default function Cart() {
     <div className="flex flex-col items-center justify-center py-20">
       <ShoppingCart className="w-16 h-16 text-gray-400 mb-4" />
       <h1 className="text-2xl font-bold mb-2">Your Cart is Empty</h1>
-      <p className="text-gray-600 mb-6">
+      <p className="text-gray-600 mb-6 text-center">
         Looks like you haven’t added anything to your cart yet.
       </p>
       <Link to="/">
@@ -69,13 +70,13 @@ export default function Cart() {
   const total = isAuthenticated ? cart?.total || 0 : subtotal + tax;
 
   return (
-    <div className="p-6 flex flex-col min-h-screen">
+    <div className="p-2 flex flex-col min-h-screen">
       <BackNav to="/"/>
       <h1 className="text-2xl font-bold mb-6">Cart</h1>
 
       <div className="flex flex-col md:flex-row gap-6 flex-1">
         {/* LEFT - Cart Items */}
-        <div className="flex-1 space-y-4">
+      <div className="w-full space-y-4">
           {itemsToRender.map((item) => {
             const product = isAuthenticated ? item.product : item.product;
             if (!product) return null;
@@ -100,7 +101,7 @@ export default function Cart() {
                     </p>
                   </div>
                 </div>
-                <CartControls productId={product.id} />
+                <CartControls productId={product.id} showCount={false} />
               </div>
             );
           })}

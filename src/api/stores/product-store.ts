@@ -21,7 +21,7 @@ export const useProductStore = create<ProductState>((set) => ({
         page: 1,
         limit: 10,
         minPrice: 0,
-        maxPrice: 10000000,
+        maxPrice: 50000,
         category: [],
         search: "",
     },

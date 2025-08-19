@@ -118,15 +118,21 @@ export default function Navbar() {
           )}
 
           {isAuthenticated && (
+
+            <>
+              <Link to="/orders" onClick={() => setMobileOpen(false)}>
+               Your Orders
+              </Link>
             <Button
               onClick={() => {
                 handleLogout();
                 setMobileOpen(false);
               }}
-              className="w-full border-red-400 bg-red-400 text-white"
+              className="border-red-400 bg-red-400 text-white"
             >
-              <LogOutIcon />
+             Logout <LogOutIcon />
             </Button>
+            </>
           )}
         </div>
       )}
