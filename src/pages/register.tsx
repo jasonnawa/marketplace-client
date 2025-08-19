@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { registerSchema } from "@/schemas/auth-schema"
 import { useRegister } from "@/api/hooks/auth-queries"
-import { Link, useLocation, useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 
 export type RegisterFormData = z.infer<typeof registerSchema>
 

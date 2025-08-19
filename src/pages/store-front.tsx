@@ -9,9 +9,6 @@ import type { ProductQueryParams } from "@/api/products"
 import debounce from 'lodash.debounce';
 import ProductFilters from "@/components/product-filter"
 import { useNavigate } from "react-router-dom";
-import { useCartStore } from "@/api/stores/cart-store"
-import { useAddToCart } from "@/api/hooks/cart-queries"
-import { useAuthStore } from "@/api/stores/auth-store"
 import { CartControls } from "@/components/cart-controls"
 
 
@@ -19,16 +16,12 @@ export default function Storefront() {
   const navigate = useNavigate();
 
   // Get user authentication state
-  const { user, isAuthenticated } = useAuthStore()
-  const isLoggedIn = isAuthenticated && user;
 
   const products = useProductStore((state) => state.products);
   const paginationQuery: ProductQueryParams = useProductStore((state) => state.paginationQuery);
   const pagination = useProductStore((state) => state.pagination);
   const setPaginationQuery = useProductStore((state) => state.setPaginationQuery);
 
-  const cart = useCartStore((state) => state.cart);
-  const cartItems = useCartStore((state) => state.items);
 
   const { mutate: fetchProducts, isPending } = useGetProducts();
 
